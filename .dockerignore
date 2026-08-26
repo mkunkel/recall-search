@@ -1,0 +1,8 @@
+recall-search/
+Dockerfile
+docker-compose.example.yml
+.git
+.gitignore
+spec/
+tmp/
+*.xlsx

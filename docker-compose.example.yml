@@ -1,0 +1,13 @@
+services:
+  recall-search:
+    build: ./recall-search
+    ports:
+      - "4567:4567"
+    environment:
+      RACK_ENV: production
+      PORT: 4567
+      # Optional: point at a local XLSX file mounted into the container
+      # LOCAL_XLSX_PATH: /data/recalls.xlsx
+    restart: unless-stopped
+    # volumes:
+    #   - ./recalls-market-withdrawals-safety-alerts.xlsx:/data/recalls.xlsx:ro

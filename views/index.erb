@@ -1,0 +1,56 @@
+<h1>FDA Recall Search</h1>
+
+<p class="meta">
+  Searching <%= @recall_count %> active recalls
+  <% if @loaded_at %>
+    (data loaded <%= @loaded_at.strftime('%Y-%m-%d %H:%M %Z') %>)
+  <% end %>
+</p>
+
+<form method="get" action="/" class="search-form" autocomplete="off">
+  <label for="q">Search by brand or company</label>
+  <div class="search-input-wrap">
+    <input
+      id="q"
+      name="q"
+      type="search"
+      value="<%= html_escape(@query) %>"
+      placeholder="Start typing a brand or company name..."
+      autofocus
+    >
+    <ul id="suggestions" class="suggestions" hidden></ul>
+  </div>
+  <button type="submit">Search</button>
+</form>
+
+<% if @query.strip.empty? %>
+  <p class="hint">Enter a brand or company name to see matching recalls.</p>
+<% elsif @results.empty? %>
+  <p class="hint">No recalls matched "<%= html_escape(@query) %>".</p>
+<% else %>
+  <p class="hint"><%= @results.length %> result<%= @results.length == 1 ? '' : 's' %> for "<%= html_escape(@query) %>"</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Company</th>
+        <th>Brands</th>
+        <th>Description</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @results.each do |recall| %>
+        <tr>
+          <td><%= html_escape(recall.date) %></td>
+          <td><%= html_escape(recall.company_name) %></td>
+          <td><%= html_escape(recall.brand_names) %></td>
+          <td><%= html_escape(recall.product_description) %></td>
+          <td><%= html_escape(recall.recall_reason) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<script src="/app.js"></script>
